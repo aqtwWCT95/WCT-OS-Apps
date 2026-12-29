@@ -1,0 +1,47 @@
+WCTAPP 1
+id=counter
+name=计数器
+version=1.0.0
+author=aqtwWCT95
+desc=带步长切换的计数器：演示变量、条件分支与按钮事件。
+icon=#
+color=A78BFA
+bg=0F172A
+---
+step = 1
+total = 0
+draw:
+clear 0F172A
+heading 28 22 "计数器" 7DD3FC 2
+text 28 82 "当前步长: +{step}" A78BFA
+heading 28 124 "当前计数: {total}" F8FAFC 2
+button 28 216 140 46 "-1" minus red
+button 184 216 140 46 "+1" plus green
+button 340 216 140 46 "+10" plus10 accent
+button 496 216 140 46 "清零" reset slate
+button 28 294 200 46 "切换步长 (1/5/10)" stepmode violet
+wait
+goto draw
+plus:
+total += step
+goto draw
+minus:
+total -= step
+goto draw
+plus10:
+total += 10
+goto draw
+reset:
+total = 0
+goto draw
+stepmode:
+if step == 1 goto s5
+if step == 5 goto s10
+step = 1
+goto draw
+s5:
+step = 5
+goto draw
+s10:
+step = 10
+goto draw

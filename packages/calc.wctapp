@@ -1,0 +1,135 @@
+WCTAPP 1
+id=calc
+name=迷你计算器
+version=1.0.0
+author=aqtwWCT95
+desc=用按钮点按的四则计算器：演示状态变量、条件分支与自研脚本 VM。
+icon==
+color=34D399
+bg=0F172A
+---
+acc = 0
+cur = 0
+op = 0
+err = 0
+draw:
+clear 0F172A
+heading 28 18 "迷你计算器" 7DD3FC 2
+heading 28 78 "{cur}" F8FAFC 3
+if err == 0 goto noerr
+text 28 140 "错误：除数不能为 0" F87171
+goto buttons
+noerr:
+text 28 140 "累加器: {acc}   运算: {op}" A78BFA
+buttons:
+button 28 190 100 42 "1" d1 slate
+button 140 190 100 42 "2" d2 slate
+button 252 190 100 42 "3" d3 slate
+button 364 190 100 42 "+" setadd accent
+button 28 240 100 42 "4" d4 slate
+button 140 240 100 42 "5" d5 slate
+button 252 240 100 42 "6" d6 slate
+button 364 240 100 42 "-" setsub violet
+button 28 290 100 42 "7" d7 slate
+button 140 290 100 42 "8" d8 slate
+button 252 290 100 42 "9" d9 slate
+button 364 290 100 42 "*" setmul amber
+button 28 340 100 42 "0" d0 slate
+button 140 340 100 42 "C" clear pink
+button 252 340 100 42 "=" apply green
+button 364 340 100 42 "/" setdiv cyan
+text 480 210 "操作:" 94A3B8
+text 480 240 "1=加 2=减" 94A3B8
+text 480 266 "3=乘 4=除" 94A3B8
+wait
+goto draw
+d0:
+cur = cur * 10
+goto draw
+d1:
+cur = cur * 10 + 1
+goto draw
+d2:
+cur = cur * 10 + 2
+goto draw
+d3:
+cur = cur * 10 + 3
+goto draw
+d4:
+cur = cur * 10 + 4
+goto draw
+d5:
+cur = cur * 10 + 5
+goto draw
+d6:
+cur = cur * 10 + 6
+goto draw
+d7:
+cur = cur * 10 + 7
+goto draw
+d8:
+cur = cur * 10 + 8
+goto draw
+d9:
+cur = cur * 10 + 9
+goto draw
+clear:
+acc = 0
+cur = 0
+op = 0
+err = 0
+goto draw
+setadd:
+acc = cur
+cur = 0
+op = 1
+err = 0
+goto draw
+setsub:
+acc = cur
+cur = 0
+op = 2
+err = 0
+goto draw
+setmul:
+acc = cur
+cur = 0
+op = 3
+err = 0
+goto draw
+setdiv:
+acc = cur
+cur = 0
+op = 4
+err = 0
+goto draw
+apply:
+if op == 1 goto doadd
+if op == 2 goto dosub
+if op == 3 goto domul
+if op == 4 goto dodiv
+goto draw
+doadd:
+cur = acc + cur
+acc = cur
+err = 0
+goto draw
+dosub:
+cur = acc - cur
+acc = cur
+err = 0
+goto draw
+domul:
+cur = acc * cur
+acc = cur
+err = 0
+goto draw
+dodiv:
+if cur == 0 goto divzero
+cur = acc / cur
+acc = cur
+err = 0
+goto draw
+divzero:
+err = 1
+goto draw

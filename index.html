@@ -1,1 +1,172 @@
-<!doctype html><title>WCT OS Apps</title><h1>WCT OS Apps</h1>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WCT OS Apps — 应用商店</title>
+<style>
+:root{--bg:#070d1a;--panel:#0d1628;--card:#111d35;--line:#1e3154;--text:#e8f1ff;--dim:#91a4c4;--accent:#38bdf8;--accent2:#a78bfa;--ok:#34d399;--amber:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1000px 520px at 12% -8%,#14345b 0,transparent 60%),radial-gradient(800px 480px at 96% 0,#2a1b57 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.65 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header{padding:34px 0 26px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:800;color:#07101d;font-size:18px;letter-spacing:-1px}
+h1{font-size:26px;margin:0;letter-spacing:.2px}
+.sub{color:var(--dim);margin:10px 0 0}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.nav a{padding:7px 13px;border:1px solid var(--line);border-radius:999px;color:var(--text);background:#0c1730}
+.nav a:hover{border-color:var(--accent);text-decoration:none}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+h2{font-size:21px;margin:0 0 8px}
+.lead{color:var(--dim);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.card{background:linear-gradient(180deg,#12203b,#0f1a30);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.card:hover{border-color:#2b4a7d}
+.card-top{display:flex;align-items:center;gap:12px}
+.icon{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;font:700 19px/1 ui-monospace,Consolas,monospace;color:#07101d;flex:0 0 auto}
+.card h3{margin:0;font-size:17px}
+.meta{color:var(--dim);font-size:12.5px;margin-top:2px}
+.desc{color:#c4d4ea;margin:0;min-height:48px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.tag{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--dim);background:#0b1427}
+.tag.cmd{color:var(--accent);border-color:#1d4a72}
+pre{background:#081226;border:1px solid var(--line);border-radius:12px;padding:15px 16px;overflow:auto;font:13.5px/1.7 ui-monospace,SFMono-Regular,Consolas,"Courier New",monospace;color:#cfe3ff;margin:10px 0}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+p code,li code{background:#0d1b34;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.92em}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#0d1a32;color:var(--accent)}
+ul{padding-left:20px}li{margin:6px 0}
+.callout{background:#0d1a31;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:14px 16px;color:#c7d8ee}
+footer{padding:24px 0 40px;color:var(--dim);font-size:13px}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{display:inline-block;padding:9px 15px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#2b8bd8);color:#04101d;font-weight:700}
+.btn.ghost{background:#0e1c35;border:1px solid var(--line);color:var(--text);font-weight:500}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><div class="logo">W</div><div><h1>WCT OS Apps · 应用商店</h1><div class="sub">WCT OS 2.0 自研应用包仓库 · <code>.wctapp</code> · WCT App Runtime v1</div></div></div>
+  <nav class="nav">
+    <a href="../WCT-OS-2.0/">← WCT OS 2.0 官网</a>
+    <a href="#apps">应用列表</a>
+    <a href="#install">在 WCT OS 中安装</a>
+    <a href="#format">.wctapp 格式</a>
+    <a href="#source">应用源与镜像</a>
+    <a href="index.wct">index.wct</a>
+    <a href="https://github.com/aqtwWCT95/WCT-OS-Apps">GitHub 仓库</a>
+  </nav>
+</header>
+
+<section id="apps">
+  <h2>应用目录</h2>
+  <p class="lead">全部应用均为手写 <code>.wctapp</code> 包：纯文本、可审计、大小 + FNV-1a 校验，由 WCT App Runtime v1 在系统窗口内解释执行。</p>
+  <div class="grid">
+    <article class="card">
+      <div class="card-top"><div class="icon" style="background:#38bdf8">H</div><div><h3>Hello WCT</h3><div class="meta">hello · v1.0.0 · aqtwWCT95 · 733 B</div></div></div>
+      <p class="desc">WCT 应用架构入门示例：欢迎页、变量与按钮交互。</p>
+      <div class="tags"><span class="tag">入门</span><span class="tag cmd">app install hello</span></div>
+    </article>
+    <article class="card">
+      <div class="card-top"><div class="icon" style="background:#a78bfa">#</div><div><h3>计数器</h3><div class="meta">counter · v1.0.0 · aqtwWCT95 · 817 B</div></div></div>
+      <p class="desc">带步长切换的计数器：演示变量、条件分支与按钮事件。</p>
+      <div class="tags"><span class="tag">工具</span><span class="tag cmd">app install counter</span></div>
+    </article>
+    <article class="card">
+      <div class="card-top"><div class="icon" style="background:#f472b6">C</div><div><h3>配色实验室</h3><div class="meta">colorlab · v1.0.0 · aqtwWCT95 · 2314 B</div></div></div>
+      <p class="desc">点击色卡切换窗口背景与强调色，演示 clear/rect/button 与主题色。</p>
+      <div class="tags"><span class="tag">设计</span><span class="tag cmd">app install colorlab</span></div>
+    </article>
+    <article class="card">
+      <div class="card-top"><div class="icon" style="background:#22d3ee">T</div><div><h3>桌面时钟</h3><div class="meta">clock · v1.0.0 · aqtwWCT95 · 538 B</div></div></div>
+      <p class="desc">实时时钟：每秒自动重绘，演示 {time}/{date}/{uptime} 与 EV_TICK。</p>
+      <div class="tags"><span class="tag">工具</span><span class="tag cmd">app install clock</span></div>
+    </article>
+    <article class="card">
+      <div class="card-top"><div class="icon" style="background:#34d399">=</div><div><h3>迷你计算器</h3><div class="meta">calc · v1.0.0 · aqtwWCT95 · 2104 B</div></div></div>
+      <p class="desc">用按钮点按的四则计算器：演示状态变量、条件分支与自研脚本 VM。</p>
+      <div class="tags"><span class="tag">工具</span><span class="tag cmd">app install calc</span></div>
+    </article>
+  </div>
+</section>
+
+<section id="install">
+  <h2>在 WCT OS 2.0 中安装</h2>
+  <p class="lead">在图形终端的 wctsh 中直接使用 <code>app</code> 命令；下载后的包保存在 ramfs 的 <code>/apps/</code>，同步落盘到 FAT32 的 <code>/WCTUSER</code>，重启后仍在。</p>
+<pre>app search                 # 在线查看应用目录
+app install hello          # 从应用源下载并安装 .wctapp
+app list                   # 列出已安装应用
+app info hello             # 查看元数据与 FNV-1a 校验
+app run hello              # 在 WCT App Runtime 窗口里运行
+app update                 # 更新全部已安装应用
+app remove hello           # 卸载
+app source                 # 查看当前 HTTP 应用源</pre>
+  <p class="lead">也可以直接安装一个 HTTP URL：<code>app install http://192.168.1.5:8080/packages/hello.wctapp</code>，或双击桌面 / 文件管理器中的 <code>.wctapp</code> 文件启动。</p>
+  <div class="callout">WCT OS 2.0 当前网络栈为纯 HTTP（无 TLS）。默认源使用纯 HTTP 的 GitHub raw 镜像，并带有 HTTP 网关回退；若网络环境访问受限，可用 <code>app source http://你的镜像地址/</code> 指向任意 HTTP 镜像（例如局域网 Python HTTP 服务）。</div>
+</section>
+
+<section id="format">
+  <h2>自研 .wctapp 架构</h2>
+  <p class="lead">一个 <code>.wctapp</code> 包由 <strong>WCTAPP 1 元数据</strong>、<code>---</code> 分隔行和 <strong>WCT App Script v1</strong> 脚本体组成，全部 UTF-8 纯文本。</p>
+<pre>WCTAPP 1
+id=hello
+name=Hello WCT
+version=1.0.0
+author=aqtwWCT95
+desc=WCT 应用架构入门示例：欢迎页、变量与按钮交互。
+icon=H
+color=38BDF8
+bg=0B1220
+---
+clicks = 0
+draw:
+clear 0B1220
+heading 28 24 "Hello WCT" 7DD3FC 2
+button 28 200 210 46 "点我 +1" inc accent
+text 28 268 "点击次数: {clicks}" FBBF24
+wait
+goto draw
+inc:
+clicks += 1
+goto draw</pre>
+  <h3 style="margin:18px 0 4px;font-size:17px">WCT App Script v1 指令</h3>
+  <table>
+    <thead><tr><th>指令 / 能力</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td><code>clear &lt;color&gt;</code></td><td>用颜色填充整个应用画布（十六进制 RRGGBB 或主题色名 accent/violet/amber 等）</td></tr>
+      <tr><td><code>text x y "文本" [color]</code> / <code>heading x y "文本" [color] [scale]</code></td><td>绘制普通文字 / 大号标题；文本支持 <code>{var}</code>、<code>{time}</code>、<code>{date}</code>、<code>{user}</code>、<code>{app}</code></td></tr>
+      <tr><td><code>rect x y w h color [radius]</code>、<code>circle x y r color</code>、<code>line x1 y1 x2 y2 color [thick]</code>、<code>bar x y w h val max [color]</code></td><td>矩形 / 圆角卡片、圆、线、进度条</td></tr>
+      <tr><td><code>button x y w h "标签" target [color]</code></td><td>绘制按钮并把点击事件跳转到 <code>target:</code> 标签</td></tr>
+      <tr><td><code>var = expr</code>、<code>var += expr</code>、<code>-=</code>、<code>*=</code>、<code>/=</code></td><td>整数变量与四则表达式（<code>+ - * / % ( )</code>）</td></tr>
+      <tr><td><code>if expr op expr goto label</code></td><td>比较分支：<code>== != &lt; &gt; &lt;= &gt;=</code></td></tr>
+      <tr><td><code>goto label</code>、<code>wait</code>、<code>exit</code></td><td>跳转、等待点击/按键/每秒心跳、退出应用</td></tr>
+      <tr><td>内置变量</td><td><code>width height key clickx clicky sec min hour day month year uptime</code></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="source">
+  <h2>应用源与镜像</h2>
+  <ul>
+    <li>应用目录：<code>index.wct</code>（<code>WCTSTORE1</code> 头 + <code>app|id|name|version|author|desc|file|size|fnv|icon|color|tag</code> 行）</li>
+    <li>应用包：<code>packages/*.wctapp</code>；索引包含字节数和 FNV-1a 校验值，下载后内核校验一致才写入 <code>/apps/</code></li>
+    <li>默认在线源：<code>http://raw.githack.com/aqtwWCT95/WCT-OS-Apps/main/</code>；回退：<code>http://api.allorigins.win/raw?url=https%3A%2F%2FaqtwWCT95.github.io%2FWCT-OS-Apps%2F</code></li>
+    <li>任意 HTTP 镜像：把本仓库（或仅 <code>index.wct</code> + <code>packages/</code>）部署到 HTTP 服务器，然后 <code>app source http://host:port/</code></li>
+    <li>恢复默认：<code>app source default</code></li>
+  </ul>
+  <div class="btnrow">
+    <a class="btn" href="index.wct">查看 index.wct</a>
+    <a class="btn ghost" href="packages/hello.wctapp">查看 hello.wctapp</a>
+    <a class="btn ghost" href="https://github.com/aqtwWCT95/WCT-OS-Apps">GitHub 仓库</a>
+  </div>
+</section>
+
+<footer>
+  WCT OS Apps · aqtwWCT95 · AGPLv3 · 独立于 WCT-OS-2.0 主仓库的应用下载仓库
+</footer>
+</div>
+</body>
+</html>

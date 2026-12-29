@@ -1,0 +1,21 @@
+WCTAPP 1
+id=clock
+name=桌面时钟
+version=1.0.0
+author=aqtwWCT95
+desc=实时时钟：每秒自动重绘，演示 {time}/{date}/{uptime} 与 EV_TICK。
+icon=T
+color=22D3EE
+bg=0B1220
+---
+draw:
+clear 0B1220
+heading 28 24 "WCT 时钟" 7DD3FC 2
+heading 28 94 "{time}" F8FAFC 3
+text 28 180 "日期: {date}" A78BFA
+text 28 212 "开机时长: {uptime} 秒" 94A3B8
+text 28 244 "当前用户: {user}" 94A3B8
+text 28 276 "窗口每秒自动刷新（WCT App Runtime EV_TICK）" 64748B
+button 28 338 180 44 "立即刷新" draw accent
+wait
+goto draw

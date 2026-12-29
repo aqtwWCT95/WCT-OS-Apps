@@ -1,0 +1,31 @@
+WCTAPP 1
+id=hello
+name=Hello WCT
+version=1.0.0
+author=aqtwWCT95
+desc=WCT 应用架构入门示例：欢迎页、变量与按钮交互。
+icon=H
+color=38BDF8
+bg=0B1220
+---
+clicks = 0
+draw:
+clear 0B1220
+heading 28 24 "Hello WCT" 7DD3FC 2
+text 28 84 "这是从 WCT-OS-Apps 下载的原生 .wctapp 应用。" CBD5E1
+text 28 114 "自研 WCT App Runtime v1：声明式绘图 + 轻量整数 VM。" 94A3B8
+text 28 144 "点击按钮体验交互，按 Esc 或右上角关闭窗口。" 94A3B8
+button 28 200 210 46 "点我 +1" inc accent
+button 256 200 210 46 "清零" reset
+text 28 268 "点击次数: {clicks}" FBBF24
+button 28 328 180 44 "退出应用" quit red
+wait
+goto draw
+inc:
+clicks += 1
+goto draw
+reset:
+clicks = 0
+goto draw
+quit:
+exit

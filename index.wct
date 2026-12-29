@@ -1,0 +1,8 @@
+WCTSTORE1
+# WCT OS 2.0 App Store index v1
+# app|id|name|version|author|desc|file|size|fnv|icon|color|tag
+app|hello|Hello WCT|1.0.0|aqtwWCT95|WCT 应用架构入门示例：欢迎页、变量与按钮交互。|packages/hello.wctapp|733|ffbca036|H|38BDF8|入门
+app|counter|计数器|1.0.0|aqtwWCT95|带步长切换的计数器：演示变量、条件分支与按钮事件。|packages/counter.wctapp|817|42ce88b6|#|A78BFA|工具
+app|colorlab|配色实验室|1.0.0|aqtwWCT95|点击色卡切换窗口背景与强调色，演示 clear/rect/button 与主题色。|packages/colorlab.wctapp|2314|d40e0767|C|F472B6|设计
+app|clock|桌面时钟|1.0.0|aqtwWCT95|实时时钟：每秒自动重绘，演示 {time}/{date}/{uptime} 与 EV_TICK。|packages/clock.wctapp|538|78fa1c9d|T|22D3EE|工具
+app|calc|迷你计算器|1.0.0|aqtwWCT95|用按钮点按的四则计算器：演示状态变量、条件分支与自研脚本 VM。|packages/calc.wctapp|2104|e6729b23|=|34D399|工具

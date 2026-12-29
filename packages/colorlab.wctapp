@@ -1,0 +1,85 @@
+WCTAPP 1
+id=colorlab
+name=配色实验室
+version=1.0.0
+author=aqtwWCT95
+desc=点击色卡切换窗口背景与强调色，演示 clear/rect/button 与主题色。
+icon=C
+color=F472B6
+bg=0F172A
+---
+mode = 0
+draw:
+if mode == 0 goto m0
+if mode == 1 goto m1
+if mode == 2 goto m2
+if mode == 3 goto m3
+goto m0
+m0:
+clear 0F172A
+text 28 24 "配色实验室 · 深海蓝" 7DD3FC
+rect 28 72 120 60 0EA5E9 10
+rect 164 72 120 60 8B5CF6 10
+rect 300 72 120 60 F59E0B 10
+text 28 160 "当前背景 #0F172A / 强调色 #38BDF8" CBD5E1
+button 28 228 150 46 "深海蓝" b0 accent
+button 194 228 150 46 "紫罗兰" b1 violet
+button 360 228 150 46 "琥珀" b2 amber
+button 526 228 150 46 "玫瑰红" b3 pink
+text 28 310 "点击任意色卡切换主题；变量 mode 控制分支。" 94A3B8
+wait
+goto draw
+m1:
+clear 1E1B4B
+text 28 24 "配色实验室 · 紫罗兰" C4B5FD
+rect 28 72 120 60 7C3AED 10
+rect 164 72 120 60 EC4899 10
+rect 300 72 120 60 F59E0B 10
+text 28 160 "当前背景 #1E1B4B / 强调色 #A78BFA" DDD6FE
+button 28 228 150 46 "深海蓝" b0 accent
+button 194 228 150 46 "紫罗兰" b1 violet
+button 360 228 150 46 "琥珀" b2 amber
+button 526 228 150 46 "玫瑰红" b3 pink
+text 28 310 "点击任意色卡切换主题；变量 mode 控制分支。" C4B5FD
+wait
+goto draw
+m2:
+clear 2A1A08
+text 28 24 "配色实验室 · 琥珀" FCD34D
+rect 28 72 120 60 D97706 10
+rect 164 72 120 60 0EA5E9 10
+rect 300 72 120 60 10B981 10
+text 28 160 "当前背景 #2A1A08 / 强调色 #FBBF24" FDE68A
+button 28 228 150 46 "深海蓝" b0 accent
+button 194 228 150 46 "紫罗兰" b1 violet
+button 360 228 150 46 "琥珀" b2 amber
+button 526 228 150 46 "玫瑰红" b3 pink
+text 28 310 "点击任意色卡切换主题；变量 mode 控制分支。" FCD34D
+wait
+goto draw
+m3:
+clear 2A0E1C
+text 28 24 "配色实验室 · 玫瑰红" F9A8D4
+rect 28 72 120 60 DB2777 10
+rect 164 72 120 60 38BDF8 10
+rect 300 72 120 60 A78BFA 10
+text 28 160 "当前背景 #2A0E1C / 强调色 #F472B6" FCE7F3
+button 28 228 150 46 "深海蓝" b0 accent
+button 194 228 150 46 "紫罗兰" b1 violet
+button 360 228 150 46 "琥珀" b2 amber
+button 526 228 150 46 "玫瑰红" b3 pink
+text 28 310 "点击任意色卡切换主题；变量 mode 控制分支。" F9A8D4
+wait
+goto draw
+b0:
+mode = 0
+goto draw
+b1:
+mode = 1
+goto draw
+b2:
+mode = 2
+goto draw
+b3:
+mode = 3
+goto draw

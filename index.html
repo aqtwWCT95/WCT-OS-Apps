@@ -90,6 +90,31 @@ footer{padding:24px 0 40px;color:var(--dim);font-size:13px}
       <p class="desc">用按钮点按的四则计算器：演示状态变量、条件分支与自研脚本 VM。</p>
       <div class="tags"><span class="tag">工具</span><span class="tag cmd">app install calc</span></div>
     </article>
+    <article class="card">
+      <div class="card-top"><div class="icon" style="background:#f59e0b">?</div><div><h3>猜数字</h3><div class="meta">guess · v1.0.0 · aqtwWCT95 · 2448 B</div></div></div>
+      <p class="desc">1~100 猜数字：点按数字键或键盘输入，7 次机会，提示太大或太小。</p>
+      <div class="tags"><span class="tag">游戏</span><span class="tag cmd">app install guess</span></div>
+    </article>
+    <article class="card">
+      <div class="card-top"><div class="icon" style="background:#a78bfa">R</div><div><h3>石头剪刀布</h3><div class="meta">rps · v1.0.0 · aqtwWCT95 · 1504 B</div></div></div>
+      <p class="desc">与电脑随机猜拳，实时统计胜、负、平局战绩。</p>
+      <div class="tags"><span class="tag">游戏</span><span class="tag cmd">app install rps</span></div>
+    </article>
+    <article class="card">
+      <div class="card-top"><div class="icon" style="background:#f472b6">7</div><div><h3>幸运老虎机</h3><div class="meta">slots · v1.0.0 · aqtwWCT95 · 1762 B</div></div></div>
+      <p class="desc">摇三个数字：三个相同 +100 分，两个相同 +20 分，每次消耗 10 分。</p>
+      <div class="tags"><span class="tag">游戏</span><span class="tag cmd">app install slots</span></div>
+    </article>
+    <article class="card">
+      <div class="card-top"><div class="icon" style="background:#22d3ee">D</div><div><h3>骰子比大小</h3><div class="meta">dice · v1.0.0 · aqtwWCT95 · 1790 B</div></div></div>
+      <p class="desc">押大或押小摇两颗骰子：总和 7~12 为大，2~6 为小，猜中得分。</p>
+      <div class="tags"><span class="tag">游戏</span><span class="tag cmd">app install dice</span></div>
+    </article>
+    <article class="card">
+      <div class="card-top"><div class="icon" style="background:#86efac">M</div><div><h3>打地鼠</h3><div class="meta">mole · v1.0.0 · aqtwWCT95 · 1913 B</div></div></div>
+      <p class="desc">30 秒反应力小游戏：用鼠标点击冒头的黄色地鼠，地鼠每秒换位。</p>
+      <div class="tags"><span class="tag">游戏</span><span class="tag cmd">app install mole</span></div>
+    </article>
   </div>
 </section>
 
@@ -143,7 +168,7 @@ goto draw</pre>
       <tr><td><code>var = expr</code>、<code>var += expr</code>、<code>-=</code>、<code>*=</code>、<code>/=</code></td><td>整数变量与四则表达式（<code>+ - * / % ( )</code>）</td></tr>
       <tr><td><code>if expr op expr goto label</code></td><td>比较分支：<code>== != &lt; &gt; &lt;= &gt;=</code></td></tr>
       <tr><td><code>goto label</code>、<code>wait</code>、<code>exit</code></td><td>跳转、等待点击/按键/每秒心跳、退出应用</td></tr>
-      <tr><td>内置变量</td><td><code>width height key clickx clicky sec min hour day month year uptime</code></td></tr>
+      <tr><td>内置变量</td><td><code>width height key clicked clickx clicky rand sec min hour day month year uptime</code>；<code>rand</code> 为运行时 xorshift32 伪随机数（0~32767），<code>clicked</code> 在点击事件时为 1</td></tr>
     </tbody>
   </table>
 </section>

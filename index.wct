@@ -6,3 +6,8 @@ app|counter|计数器|1.0.0|aqtwWCT95|带步长切换的计数器：演示变量
 app|colorlab|配色实验室|1.0.0|aqtwWCT95|点击色卡切换窗口背景与强调色，演示 clear/rect/button 与主题色。|packages/colorlab.wctapp|2314|d40e0767|C|F472B6|设计
 app|clock|桌面时钟|1.0.0|aqtwWCT95|实时时钟：每秒自动重绘，演示 {time}/{date}/{uptime} 与 EV_TICK。|packages/clock.wctapp|538|78fa1c9d|T|22D3EE|工具
 app|calc|迷你计算器|1.0.0|aqtwWCT95|用按钮点按的四则计算器：演示状态变量、条件分支与自研脚本 VM。|packages/calc.wctapp|2104|e6729b23|=|34D399|工具
+app|guess|猜数字|1.0.0|aqtwWCT95|1~100 猜数字小游戏：点按或键盘输入，7 次机会，提示太大或太小。|packages/guess.wctapp|2448|77122a25|?|F59E0B|游戏
+app|rps|石头剪刀布|1.0.0|aqtwWCT95|与电脑随机猜拳：石头胜剪刀、剪刀胜布、布胜石头，实时统计胜负平。|packages/rps.wctapp|1504|809657dc|R|A78BFA|游戏
+app|slots|幸运老虎机|1.0.0|aqtwWCT95|摇三个数字：三个相同 +100 分，两个相同 +20 分，每次消耗 10 分。|packages/slots.wctapp|1762|a87fc4ce|7|F472B6|游戏
+app|dice|骰子比大小|1.0.0|aqtwWCT95|押大或押小摇两颗骰子：总和 7~12 为大，2~6 为小，玩转运气与积分。|packages/dice.wctapp|1790|0d85f5ee|D|22D3EE|游戏
+app|mole|打地鼠|1.0.0|aqtwWCT95|30 秒反应力小游戏：用鼠标点击冒头的黄色地鼠得分，地鼠每秒换位。|packages/mole.wctapp|1913|f2f0c41b|M|86EFAC|游戏

@@ -1,0 +1,90 @@
+WCTAPP 1
+id=mole
+name=打地鼠
+version=1.0.0
+author=aqtwWCT95
+desc=30 秒反应力小游戏：用鼠标点击冒头的黄色地鼠得分，地鼠每秒换位。
+icon=M
+color=86EFAC
+bg=052E16
+---
+score = 0
+misses = 0
+dx = 0
+dy = 0
+left = 30
+last = uptime
+endt = uptime + 30
+over = 0
+hole = rand % 6
+hx = 100 + (hole % 3) * 230
+hy = 150 + (hole / 3) * 150
+draw:
+clear 052E16
+heading 28 16 "打地鼠" 86EFAC 2
+text 28 70 "30 秒内用鼠标点击冒头的黄色地鼠，越快越多分！" D1FAE5
+text 28 100 "得分 {score}    落空 {misses}" FBBF24
+circle 100 150 34 0A1F13
+circle 330 150 34 0A1F13
+circle 560 150 34 0A1F13
+circle 100 300 34 0A1F13
+circle 330 300 34 0A1F13
+circle 560 300 34 0A1F13
+if over == 0 goto mole_on
+goto mole_after
+mole_on:
+circle hx hy 30 FBBF24
+circle hx hy 15 F97316
+mole_after:
+if over == 0 goto mo_playing
+text 28 358 "时间到！最终得分 {score}，落空 {misses} 次。" 86EFAC
+goto mo_footer
+mo_playing:
+text 28 358 "点击黄色地鼠得分；地鼠约每秒换位置。" 94A3B8
+text 28 390 "剩余时间约 {left} 秒" 60A5FA
+mo_footer:
+button 560 390 150 40 "重新开始" mrestart slate
+wait
+if over == 1 goto mo_tick
+if clicked == 0 goto mo_tick
+dx = clickx - hx
+if dx >= 0 goto dxok
+dx = 0 - dx
+dxok:
+dy = clicky - hy
+if dy >= 0 goto dyok
+dy = 0 - dy
+dyok:
+if dx > 32 goto mo_miss
+if dy > 32 goto mo_miss
+score += 1
+hole = (hole + rand % 5 + 1) % 6
+hx = 100 + (hole % 3) * 230
+hy = 150 + (hole / 3) * 150
+goto mo_tick
+mo_miss:
+misses += 1
+goto mo_tick
+mo_tick:
+left = endt - uptime
+if over == 1 goto mo_redraw
+if uptime == last goto mo_check
+last = uptime
+hole = (hole + rand % 5 + 1) % 6
+hx = 100 + (hole % 3) * 230
+hy = 150 + (hole / 3) * 150
+mo_check:
+if left > 0 goto mo_redraw
+over = 1
+mo_redraw:
+goto draw
+mrestart:
+score = 0
+misses = 0
+hole = rand % 6
+hx = 100 + (hole % 3) * 230
+hy = 150 + (hole / 3) * 150
+last = uptime
+endt = uptime + 30
+over = 0
+goto draw

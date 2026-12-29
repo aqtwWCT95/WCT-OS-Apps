@@ -1,0 +1,89 @@
+WCTAPP 1
+id=dice
+name=骰子比大小
+version=1.0.0
+author=aqtwWCT95
+desc=押大或押小摇两颗骰子：总和 7~12 为大，2~6 为小，玩转运气与积分。
+icon=D
+color=22D3EE
+bg=052E16
+---
+choice = 0
+coins = 100
+d1 = 0
+d2 = 0
+sum = 0
+msg = 0
+wins = 0
+rounds = 0
+draw:
+clear 052E16
+heading 28 16 "骰子比大小" FBBF24 2
+text 28 72 "每局押 10 分：两骰总和 7~12 为大，2~6 为小。" D1FAE5
+rect 60 116 130 120 064E3B 14
+rect 230 116 130 120 064E3B 14
+heading 109 140 "{d1}" F8FAFC 4
+heading 279 140 "{d2}" F8FAFC 4
+text 400 144 "总和" 86EFAC
+heading 400 170 "{sum}" 7DD3FC 3
+if msg == 0 goto d_initmsg
+if msg == 1 goto d_winmsg
+if msg == 2 goto d_losemsg
+text 28 260 "分数不足！点击“重置游戏”再来。" F87171
+goto d_after
+d_initmsg:
+text 28 260 "选择押大或押小，电脑会摇两颗骰子。" 94A3B8
+goto d_after
+d_winmsg:
+text 28 260 "押中了！本局净赚 10 分" 34D399
+goto d_after
+d_losemsg:
+text 28 260 "没押中，本局 -10 分" F87171
+d_after:
+text 28 298 "积分：{coins}    胜 {wins} / {rounds} 局" FBBF24
+button 28 350 220 46 "押大 摇骰子 (10)" dbig pink
+button 264 350 220 46 "押小 摇骰子 (10)" dsmall cyan
+button 500 350 160 46 "重置游戏" dreset slate
+text 28 424 "规则：总和 >= 7 为大，<= 6 为小；猜中返还 20 分。" A7F3D0
+wait
+goto draw
+dbig:
+choice = 1
+goto droll
+dsmall:
+choice = 2
+goto droll
+droll:
+if coins < 10 goto dpoor
+coins -= 10
+rounds += 1
+d1 = rand % 6 + 1
+d2 = rand % 6 + 1
+sum = d1 + d2
+if choice == 1 goto dbigchk
+if sum <= 6 goto dwin
+goto dlose
+dbigchk:
+if sum >= 7 goto dwin
+goto dlose
+dwin:
+coins += 20
+wins += 1
+msg = 1
+goto draw
+dlose:
+msg = 2
+goto draw
+dpoor:
+msg = 4
+goto draw
+dreset:
+choice = 0
+coins = 100
+d1 = 0
+d2 = 0
+sum = 0
+msg = 0
+wins = 0
+rounds = 0
+goto draw

@@ -1,0 +1,78 @@
+WCTAPP 1
+id=rps
+name=石头剪刀布
+version=1.0.0
+author=aqtwWCT95
+desc=与电脑随机猜拳：石头胜剪刀、剪刀胜布、布胜石头，实时统计胜负平。
+icon=R
+color=A78BFA
+bg=0F172A
+---
+choice = 0
+cpu = 0
+diff = 0
+win = 0
+lose = 0
+drawc = 0
+res = 0
+draw:
+clear 0F172A
+heading 28 16 "石头剪刀布" 7DD3FC 2
+text 28 72 "1 = 石头  2 = 剪刀  3 = 布，电脑随机出拳。" 94A3B8
+if res == 0 goto rintro
+heading 28 108 "你 {choice}   电脑 {cpu}" F8FAFC 2
+if res == 1 goto rtie
+if res == 2 goto rlose
+text 28 166 "结果：你赢了！" 34D399
+goto rscore
+rtie:
+text 28 166 "结果：平局" FBBF24
+goto rscore
+rlose:
+text 28 166 "结果：电脑赢了" F87171
+goto rscore
+rintro:
+text 28 112 "选一个手势开始吧。" CBD5E1
+text 28 166 "出拳后显示双方数字与胜负" 64748B
+rscore:
+text 28 204 "战绩：胜 {win} | 负 {lose} | 平 {drawc}" C4B5FD
+button 28 252 180 46 "石头 (1)" r1 accent
+button 222 252 180 46 "剪刀 (2)" r2 violet
+button 416 252 180 46 "布 (3)" r3 amber
+button 28 314 180 46 "重置比分" rreset slate
+text 28 390 "规则：石头胜剪刀，剪刀胜布，布胜石头。" 64748B
+wait
+goto draw
+r1:
+choice = 1
+goto rplay
+r2:
+choice = 2
+goto rplay
+r3:
+choice = 3
+goto rplay
+rplay:
+cpu = rand % 3 + 1
+diff = (choice - cpu + 3) % 3
+if diff == 0 goto rpt
+if diff == 2 goto rpw
+res = 2
+lose += 1
+goto draw
+rpt:
+res = 1
+drawc += 1
+goto draw
+rpw:
+res = 3
+win += 1
+goto draw
+rreset:
+win = 0
+lose = 0
+drawc = 0
+res = 0
+choice = 0
+cpu = 0
+goto draw

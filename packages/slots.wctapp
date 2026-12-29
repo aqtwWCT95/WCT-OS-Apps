@@ -1,0 +1,85 @@
+WCTAPP 1
+id=slots
+name=幸运老虎机
+version=1.0.0
+author=aqtwWCT95
+desc=摇三个数字：三个相同 +100 分，两个相同 +20 分，每次消耗 10 分。
+icon=7
+color=F472B6
+bg=1E1B4B
+---
+a = 7
+b = 7
+c = 7
+coins = 100
+msg = 0
+spins = 0
+draw:
+clear 1E1B4B
+heading 28 16 "幸运老虎机" FBBF24 2
+text 28 72 "三个相同 +100，两个相同 +20；每次消耗 10 分。" CBD5E1
+rect 40 110 150 120 312E81 14
+rect 230 110 150 120 312E81 14
+rect 420 110 150 120 312E81 14
+heading 98 136 "{a}" F8FAFC 4
+heading 288 136 "{b}" F8FAFC 4
+heading 478 136 "{c}" F8FAFC 4
+text 590 146 "已摇" C4B5FD
+heading 590 170 "{spins}" 7DD3FC 2
+if msg == 0 goto s_initmsg
+if msg == 1 goto s_jack
+if msg == 2 goto s_pair
+if msg == 3 goto s_lose
+text 28 250 "分数不足！点“重置游戏”再来一局。" F87171
+goto s_after
+s_initmsg:
+text 28 250 "点击“摇一次”开始，每次消耗 10 分。" 94A3B8
+goto s_after
+s_jack:
+text 28 250 "大奖！三个相同，分数 +100" 34D399
+goto s_after
+s_pair:
+text 28 250 "小奖！两个相同，分数 +20" 60A5FA
+goto s_after
+s_lose:
+text 28 250 "未中奖，再摇一次试试。" 94A3B8
+s_after:
+text 28 294 "当前积分：{coins}" FBBF24
+button 28 350 200 46 "摇一次 (-10)" spin accent
+button 244 350 200 46 "重置游戏" sreset slate
+text 28 424 "初始 100 分 | 中奖自动结算 | 纯运气小游戏" 64748B
+wait
+goto draw
+spin:
+if coins < 10 goto s_poor
+coins -= 10
+spins += 1
+a = rand % 9 + 1
+b = rand % 9 + 1
+c = rand % 9 + 1
+if a == b goto s_ab
+if b == c goto s_two
+if a == c goto s_two
+msg = 3
+goto draw
+s_ab:
+if b == c goto s_tri
+s_two:
+coins += 20
+msg = 2
+goto draw
+s_tri:
+coins += 100
+msg = 1
+goto draw
+s_poor:
+msg = 4
+goto draw
+sreset:
+a = 7
+b = 7
+c = 7
+coins = 100
+spins = 0
+msg = 0
+goto draw

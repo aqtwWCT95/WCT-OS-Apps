@@ -1,0 +1,127 @@
+WCTAPP 1
+id=guess
+name=猜数字
+version=1.0.0
+author=aqtwWCT95
+desc=1~100 猜数字小游戏：点按或键盘输入，7 次机会，提示太大或太小。
+icon=?
+color=F59E0B
+bg=0B1220
+---
+secret = rand % 100 + 1
+guess = 0
+tries = 0
+hint = 0
+draw:
+clear 0B1220
+heading 28 16 "猜数字 1-100" 7DD3FC 2
+text 28 70 "用下方数字键或键盘输入，提交后看提示；共 7 次机会。" 94A3B8
+heading 28 100 "{guess}" FBBF24 3
+if hint == 1 goto hlow
+if hint == 2 goto hhigh
+if hint == 3 goto hwin
+if hint == 4 goto hlose
+text 28 156 "已尝试 {tries} / 7 次" 94A3B8
+goto hdone
+hlow:
+text 28 156 "太小了 ↑ 再大一点" 60A5FA
+goto hdone
+hhigh:
+text 28 156 "太大了 ↓ 再小一点" F87171
+goto hdone
+hwin:
+text 28 156 "恭喜猜中！用了 {tries} 次。" 34D399
+goto hdone
+hlose:
+text 28 156 "机会用完，答案是 {secret}。" F472B6
+hdone:
+button 28 200 100 42 "1" d1 slate
+button 140 200 100 42 "2" d2 slate
+button 252 200 100 42 "3" d3 slate
+button 364 200 100 42 "4" d4 slate
+button 476 200 100 42 "5" d5 slate
+button 28 248 100 42 "6" d6 slate
+button 140 248 100 42 "7" d7 slate
+button 252 248 100 42 "8" d8 slate
+button 364 248 100 42 "9" d9 slate
+button 476 248 100 42 "0" d0 slate
+button 28 310 150 44 "提交" submit accent
+button 190 310 150 44 "退格" sback violet
+button 352 310 150 44 "新一局" snew green
+button 516 310 150 44 "看答案" peek amber
+text 28 390 "提示：键盘 0~9 可直接输入；猜中或次数用尽自动结束。" 64748B
+wait
+if key < 48 goto draw
+if key > 57 goto draw
+guess = guess * 10 + (key - 48)
+if guess > 100 goto kover
+goto draw
+kover:
+guess = 100
+goto draw
+d0:
+guess = guess * 10
+goto dchk
+d1:
+guess = guess * 10 + 1
+goto dchk
+d2:
+guess = guess * 10 + 2
+goto dchk
+d3:
+guess = guess * 10 + 3
+goto dchk
+d4:
+guess = guess * 10 + 4
+goto dchk
+d5:
+guess = guess * 10 + 5
+goto dchk
+d6:
+guess = guess * 10 + 6
+goto dchk
+d7:
+guess = guess * 10 + 7
+goto dchk
+d8:
+guess = guess * 10 + 8
+goto dchk
+d9:
+guess = guess * 10 + 9
+goto dchk
+dchk:
+if guess > 100 goto dcap
+goto draw
+dcap:
+guess = guess / 10
+goto draw
+sback:
+guess = guess / 10
+goto draw
+submit:
+if hint > 2 goto draw
+if guess < 1 goto draw
+tries += 1
+if guess == secret goto swin
+if tries >= 7 goto slose
+if guess < secret goto stlow
+hint = 2
+goto draw
+stlow:
+hint = 1
+goto draw
+swin:
+hint = 3
+goto draw
+slose:
+hint = 4
+goto draw
+snew:
+secret = rand % 100 + 1
+guess = 0
+tries = 0
+hint = 0
+goto draw
+peek:
+hint = 4
+goto draw

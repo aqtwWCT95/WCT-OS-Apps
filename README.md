@@ -89,6 +89,13 @@ app|id|name|version|author|desc|file|size|fnv|icon|color|tag
 | colorlab | 配色实验室 | 多套配色与 clear/rect/button |
 | clock | 桌面时钟 | 每秒刷新，`{time}`/`{date}`/`{uptime}` |
 | calc | 迷你计算器 | 四则运算、状态与除零处理 |
+| guess | 猜数字 | 1~100 猜数字，按钮/键盘输入，7 次机会 |
+| rps | 石头剪刀布 | 与电脑随机猜拳，统计胜负平 |
+| slots | 幸运老虎机 | 三数字摇奖，积分 + 大奖/小奖 |
+| dice | 骰子比大小 | 押大押小，双骰子总和判定 |
+| mole | 打地鼠 | 30 秒鼠标点击反应小游戏 |
+
+游戏包额外使用了运行时内置变量 `rand`（xorshift32 伪随机数）与 `clicked`（点击事件标记），无需任何外部依赖。
 
 ## 添加新应用
 
